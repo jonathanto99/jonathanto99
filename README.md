@@ -23,7 +23,7 @@ I am a dual-threat wet/dry lab researcher currently working as a **Microbiology 
 
 ## Project Showcase
 
-- [**MS-Proteomics-Tools**](https://github.com/jonathanto99/ms-proteomics-tools) (Live Production Code)
+- [**Proteomics Tools**](https://jonathanto99.github.io/byu-src/) (Research Conference Presentation)
   - **Overview:** The active data analysis backbone powering the BYU Mass Spectrometry Core.
   - **Tech:** CustomTkinter, NumPy, Pandas, Matplotlib.
   - **Key Metrics:** Reduced QC time by 85%, increase daily scaling to 10x, and ensured \<7% CV validation across multi-lab studies.
