@@ -1,5 +1,6 @@
-# 1. We define our data: A dictionary mapping Amino Acids (Key) to Monoisotopic Mass (Value)
-# Note: These are simplified masses for the exercise.
+#!/usr/bin/env python3
+
+# This script calculates the total mass of a protein sequence based on the amino acid weights and adds the mass of water.
 aa_weights = {
     'A': 71.03711, 'R': 156.10111, 'N': 114.04293, 'D': 115.02694,
     'C': 103.00919, 'E': 129.04259, 'Q': 128.05858, 'G': 57.02146,
@@ -8,28 +9,20 @@ aa_weights = {
     'T': 101.04768, 'W': 186.07931, 'Y': 163.06333, 'V': 99.06841
 }
 
-# 2. Our input data (A fake protein sequence)
-protein_sequence = "SKADYEK"
+protein_sequence = "SHADYSANDS"
 
-# 3. Initialize variable to track total mass
-total_mass = 0.0
+residue_mass = 0.0
 
-# --- TODO: YOUR CODE STARTS HERE ---
+water_mass = 18.01056
 
-# Task: Iterate through 'protein_sequence'. 
-# For every amino acid, look up its weight in 'aa_weights' and add it to 'total_mass'.
-# Hint: Use a for loop: `for aa in protein_sequence:`
-# Hint: Access dict values using `aa_weights[aa]`
+for aa in protein_sequence:
+    residue_mass += aa_weights[aa]
 
-
-
-# --- YOUR CODE ENDS HERE ---
-
-# 4. output the result
-# In real mass spec, we usually add the weight of a water molecule (approx 18.01056) to the final uncharged polymer
-total_mass = total_mass + 18.01056
+total_mass = residue_mass + water_mass
 
 print(f"Sequence: {protein_sequence}")
 print(f"Total Mass: {total_mass:.4f} Da")
+print(f"Residue Mass: {residue_mass:.4f} Da")
+print(f"Water Mass: {water_mass:.4f} Da")
 
-# Verification: For "SKADYEK", the result should be roughly ~825.36 Da
+# Verification: For "SHADYSANDS", the total mass should be 1065.3999 Da
