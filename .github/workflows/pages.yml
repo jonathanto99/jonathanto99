@@ -27,13 +27,20 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Configure Pages
-        uses: actions/configure-pages@v5
+      - name: Build website
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pandoc
+          mkdir -p _site
+          pandoc README.md --from gfm --to html5 --standalone \
+            --metadata title="Jonathan To" \
+            -o _site/index.html
+          cp -a byu_src _site/byu_src
 
       - name: Upload website
         uses: actions/upload-pages-artifact@v3
         with:
-          path: byu_src/
+          path: _site/
 
       - name: Deploy
         id: deployment
