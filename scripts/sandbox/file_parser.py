@@ -1,4 +1,4 @@
-#! /usr/bin/env python
+#! /usr/bin/env python3
 
 """
 A simple file parser to get rid of duplicate ``` python lines
