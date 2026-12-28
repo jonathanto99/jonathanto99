@@ -1,0 +1,249 @@
+---
+title: "Optimizing Proteomics Workflows and Data Integrity"
+subtitle: "Through Standardized QC and Open-Source Bioinformatics Tools"
+author: "Jonathan To"
+institute: "Mentor: Dr. Chris Tracy"
+date: "2026-02-28"
+format:
+  revealjs:
+    embed-resources: true
+    theme: night
+    scrollable: true
+---
+
+### The Core Mission
+
+**The BYU MS Core Facility aims to**:
+
+*Empower users in diverse research areas across the university by providing reliable protein identification, quantification and proteomics research data.*
+
+We currently face the following obstacles: 
+
+- Inconsistent quality control practices
+- Fragmented analysis methods
+- Scattered sample preparation protocols
+
+We aim to provide standardized and unified toolset to:
+
+- Improve data quality and accuracy
+- Enable users to confidently analyze experimental data
+- Provide user guidance to sample prep for MS analyses
+
+::: notes
+**Introduction:**
+This establishes: (1) what we do, (2) why it matters, (3) how we're solving it.
+There is a critical, often overlooked step in proteomics: bridging the gap between raw instrument data and actual biological discovery. This presentation shows how we closed that gap.
+:::
+
+------------------------------------------------------------------------
+
+### The Challenge: Three Critical Gaps
+
+**We have world-class instruments. The gaps weren't in the hardware, they were in validation, standardization, and data reliability**
+
+![](./attachments/challenges.png){fig-align="center"}
+
+::: notes
+**Introduction:**
+To fulfill our core mission, we first had to address three critical gaps: inconsistent instrument validation, fragmented data analysis platforms, and scattered sample preparation protocols.
+We have state-of-the-art instruments in our facility, tools powerful enough to answer complex biological questions. What we lacked was a systematic way to validate the data and put it into an accessible format for the users.
+
+:::
+
+------------------------------------------------------------------------
+
+### A Robust Framework for QC
+
+**Built on Tsantilas et al. (2024), a three-layer validation system:**
+
+![](./attachments/checkpoints.png){fig-align="center"}
+
+::: notes
+**Methods & Reference:**
+We adopted the three-tier validation architecture proposed by the MacCoss lab. Our overarching goal was to close these gaps by implementing an industry gold-standard framework. This allows our core facility to instantly pinpoint the origin of any analytical issue.
+Checkpoint 1 monitors System Suitability to ensure hardware health. Checkpoint 2 utilizes internal spiked standards to verify sample digestion. Finally, Checkpoint 3 employs complex mixed-species standards to prove quantitative accuracy before we ever analyze a researcher's biological samples.
+:::
+
+------------------------------------------------------------------------
+
+### The Analytical Ecosystem: Instrument Validation
+
+**Two parallel workflows, one unified goal**
+
+![](./attachments/flowchart_left.png){fig-align="center"}
+
+::: notes
+**Methods:**
+Note on MS Connect: A web-based, flexible, open-source platform for automated MS-based analyses. It streamlines the entire process by integrating and supporting various third-party tools. MS Connect is what we use internally to obtain data from HYE. We built a dual-workflow ecosystem. On the backend, we utilize a custom Python pipeline that automates our System Suitability and External QC checks. This guarantees the instrument is fully validated before user samples are injected. On the front end, we provide guidance to our users to help them derive biological insights from their experiments. 
+:::
+
+------------------------------------------------------------------------
+
+### Validating Instrument Performance
+
+**The HYE Spike-In Design:** Two mixed-species standards with *known* protein ratios. **The Validation Test:** The E. coli concentration changes **~-2 log₂ fold** between HYE 1 and HYE 2. The yeast concentration changes **~1 log₂ fold**. HeLa remains constant
+
+![](./attachments/hye_ratios.png){fig-align="center"}
+
+✓ If observed ratio ≈ expected ratio -> Instrument is accurate
+
+✗ If observed ratio ≠ expected ratio -> Something's wrong, troubleshoot
+
+::: notes
+**Methods:**
+To execute Checkpoint 3, we use the HYE spike-in design. We analyze two mixed-species samples where the human background remains constant, but E. coli and Yeast concentrations are altered by precise, known amounts.
+We expect a specific -2 log2-fold change for E. coli and a +1 log2-fold change for yeast. This is our instrument's ultimate report card. If the hardware cannot accurately measure these known ratios, we cannot trust it with your complex biological samples.
+:::
+
+------------------------------------------------------------------------
+
+### Initial Sample Prep Drift
+
+**What this revealed:** Inconsistent sample prep = declining signal over time
+
+![](./attachments/protein_id_bar_chart_v2.png){fig-align="center"}
+
+::: notes
+**Results:**
+Early on, tracking total protein IDs across HYE replicates revealed a steady downward trend in signal. Without longitudinal tracking, this degradation would have gone unnoticed and compromised user data. Catching it early highlighted variability in our manual sample prep, which directly drove us to strictly standardize our digestion protocols. It proves the value of catching HYE prep issues before they reach the researcher.
+:::
+
+------------------------------------------------------------------------
+
+### Quantifiable Accuracy: Observed vs. Expected
+
+**Log₂ ratios match theoretical expectations** -> Instrument data is trustworthy
+
+![](./attachments/intensity_ratio_comparison_v2.png){fig-align="center"}
+
+::: notes
+**Results:**
+Here, we present the actual quantitative results from the HYE spike-in validation. This plot compares our theoretical, expected log2 fold changes, derived from our HYE sample mixtures, against the observed values measured by the Astral instrument.
+By demonstrating that the mass spectrometer can accurately quantify these known ratios within a complex background, we can confidently inform our researchers that the differential expression they observe in their own experimental samples represents true biological signal. This rigorous validation proves that our instrument is trustworthy.
+:::
+
+------------------------------------------------------------------------
+
+### The Analytical Ecosystem: User Path
+
+**Two parallel workflows, one unified goal**
+
+![](./attachments/flowchart_right.png){fig-align="center"}
+
+::: notes
+**Results:**
+Once the backend validation is complete, the focus shifts to the user pipeline. Here we introduce a simple, user‑facing analysis pathway that hands validated results back to researchers. This way, users can interpret changes knowing the instrument and prep were validated. The barrier is also lowered, which means non‑computational users gain immediate access to exploratory tools and QC metrics. All of this allows problems to be caught early so experiments aren’t wasted.
+:::
+
+------------------------------------------------------------------------
+
+### Why FragPipe Analyst?
+
+**A lack of unified interface to go from raw data to biological insights.**
+
+| Challenge | FragPipe Analyst Solution |
+|-----------|--------------------------|
+| Multiple platforms, no standard | Single web-based interface |
+| Requires navigation of complex UIs | Drag-and-drop, simple and no fuss |
+| Manual reproducibility checks | Built-in QC validation |
+| Plot generation absent or hidden behind menus | Immediately visible publication-ready plots |
+
+::: notes
+**Methods:**
+Historically, researchers faced a severe bottleneck, requiring proprietary software or coding just to view their results. We bypassed this entirely. We handle the computationally heavy FragPipe processing on our HPCs. The researcher is then provided with lightweight output files that they can simply drag and drop into Fragpipe Analyst for immediate exploration. It directly addresses the accessibility bottleneck, democratizing complex proteomics data. 
+:::
+
+------------------------------------------------------------------------
+
+### FragPipe Analyst: Empowering End Users
+
+:::: {.columns}
+::: {.column width="50%"}
+![](./attachments/volcano_e100_vs_e25.png){width="50%" height="50%" fig-align="center"}
+:::
+::: {.column width="50%"}
+![](./attachments/heatmap.png){width="50%" height="50%" fig-align="center"}
+:::
+::: {.column width="50%"}
+![](./attachments/sample_cv.png){width="50%" height="50%" fig-align="center"}
+:::
+::: {.column width="50%"}
+![](./attachments/density_plot.png){width="50%" height="50%" fig-align="center"}
+:::
+::::
+
+::: notes
+**Results:**
+To demonstrate the practical output of this workflow, these four figures were generated directly from our HYE spike-in dataset using FragPipe Analyst, taking only seconds.
+On the top left, we can readily visualize differential expression via the volcano plot, and on the top right, assess global sample clustering with the heatmap. Additionally, technical reproducibility is easily evaluated using the Sample Coefficient of Variation and density plots shown below.
+By standardizing this toolset, we effectively returns ownership of biological data analysis directly to the researcher, enabling them to confidently test and iterate on their hypotheses in real time.
+:::
+
+------------------------------------------------------------------------
+
+### Institutional Impact
+
+**Standardized QC protocols transformed how the BYU MS Core operates, leveraging our cutting-edge instruments to their full potential.**
+
+![](./attachments/impact.png){fig-align="center"}
+
+::: notes
+**Discussion:**
+The MS Core Facility has transitioned from a reactive to a proactive state. Tracking instrument performance over time guarantees data integrity in the long term.
+But high-quality data requires accessibility. By pairing strict backend QC with FragPipe Analyst on the frontend, users can independently verify reproducibility and immediately explore their data. Removing these technical bottlenecks ensures that every confident validation translates into a high quality discovery, elevating the caliber of science done at our institution.
+:::
+
+------------------------------------------------------------------------
+
+### Looking Ahead
+
+**Building toward institutional leadership in proteomics**
+
+![](./attachments/milestones.png){fig-align="center"}
+
+::: notes
+**Discussion:**
+This framework is just the foundation. Right now we are closing the knowledge gap by formalizing sample prep manuals and FragPipe tutorials.
+Within six months, we will achieve facility-wide standardization by integrating this automated QC pipeline with the Orbitrap Eclipse.
+Ultimately, our one-year vision is to establish a reputable Regional MS Hub, positioning our institution as a leader in quantitative proteomics in the Mountain West.
+:::
+
+------------------------------------------------------------------------
+
+### Acknowledgment {.acknowledgement}
+
+I would like to acknowledge the following: 
+
+> URA program for providing the resources and funding that enabled this undertaking.
+
+> MS Core Facility and the resources that it provides, as well as Dr. Chris Tracy for his much-needed support and guidance.
+
+> My friends and colleagues from the Kelly lab for their generous support and guidance throughout this project.
+
+> Brigham Young University for the educational opportunities. I have been intellectually enlarged and spiritually strengthened during my time here
+
+![](./attachments/byu_emblem.jpg){fig-align="center"}
+
+::: notes
+**Closing:**
+I want to express my sincere gratitude to the URA program for funding this work, to Dr. Chris Tracy and the MS Core Facility for their ongoing guidance, and to my colleagues in the Kelly lab for their generous support.
+:::
+
+------------------------------------------------------------------------
+
+### Conclusion
+
+#### **The Vision:**
+
+> Make proteomics data trustworthy, transparent, and accessible for every researcher at BYU and beyond.
+
+#### *Reference*:
+
+> Tsantilas, K. A. et al. A Framework for Quality Control in Quantitative Proteomics. *J. Proteome Res.* **23**, 4392–4408 (2024).
+
+### **Questions?**
+
+::: notes
+**Closing:**
+Ultimately, our vision is to make proteomics data trustworthy, transparent, and completely accessible for every researcher. Thank you for your time, and I’d be happy to take any questions.
+:::
