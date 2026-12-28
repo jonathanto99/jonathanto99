@@ -15,7 +15,7 @@ I'm a bench scientist who got tired of doing analysis by hand, and a wannabe pro
 ## Stuff I've Built or Worked On
 
 **Proteomics QC tooling (BYU Mass Spectrometry Core).**
-The core's QC analysis was slow and manual, so I wrote Python tools (CustomTkinter, Pandas, NumPy, Matplotlib) to visualize Orbitrap Astral and Eclipse performance data. Analysis time dropped by over 85%. I also stitched FragPipe, DIA-NN, and FragPipe Analyst into one pipeline and set up the core's first GitHub repo. Write-up and slides: [Proteomics Tools](https://jonathanto99.github.io/jonathanto99/).
+The core's QC analysis was slow and manual, so I wrote Python tools (CustomTkinter, Pandas, NumPy, Matplotlib) to visualize Orbitrap Astral and Eclipse performance data. Analysis time dropped by over 85%. I also stitched FragPipe, DIA-NN, and FragPipe Analyst into one pipeline and set up the core's first GitHub repo. Write-up and slides: [Proteomics Tools](https://jonathanto99.github.io/jonathanto99/byu_src/).
 
 **Dose-response screening (Halia Therapeutics).**
 Ran a compound screen on THP-1 cells for neuroinflammation targets and fit 150+ IC50 curves in GraphPad Prism to help decide what moved forward and what didn't. Also spent a few months tuning assays for automation, which taught me that low CVs are produced, not computed.
