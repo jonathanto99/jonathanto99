@@ -1,4 +1,4 @@
-#! /usr/bin/env python
+#! /usr/bin/env python3
 
 '''
 A simple script to rename files and folders in a directory to snake_case, remove unwanted characters, and optionally delete empty directories.
@@ -15,8 +15,10 @@ def to_snake_case(text: str) -> str:
     s2 = re.sub(r"([A-Z]+)([A-Z][a-z])", r"\1_\2", s1)
     # Replace anything outside ASCII letters, digits, and underscores with "_"
     s3 = re.sub(r"[^A-Za-z0-9_]+", "_", s2)
+    # Split camelCase boundaries again to catch any new patterns introduced by previous substitutions
+    s4 = re.sub(r"([a-z])([A-Z])", r"\1_\2", s3)
     # Collapse repeated underscores, strip edges, and force lowercase
-    cleaned = re.sub(r"_+", "_", s3).strip("_").lower()
+    cleaned = re.sub(r"_+", "_", s4).strip("_").lower()
     # Final guard to ensure only [a-z0-9_] remain
     return re.sub(r"[^a-z0-9_]", "", cleaned)
 
@@ -44,6 +46,19 @@ def _is_dir_empty(folder: Path) -> bool:
     return not any(folder.iterdir())
 
 
+def _is_hidden(entry: Path, root: Path) -> bool:
+    return any(part.startswith(".") for part in entry.relative_to(root).parts)
+
+
+def _new_file_name(entry: Path) -> str | None:
+    stem = to_snake_case(entry.stem)
+    if not stem:
+        return None
+
+    suffix = re.sub(r"[^a-z0-9.]", "", entry.suffix.lower())
+    return f"{stem}{suffix}"
+
+
 def rename_and_clean_empty_dirs(
     directory: str | Path,
     dry_run: bool = True,
@@ -57,40 +72,33 @@ def rename_and_clean_empty_dirs(
         raise NotADirectoryError(f"Directory does not exist: {target_dir}")
 
     entries = list(target_dir.rglob("*") if recursive else target_dir.iterdir())
-    # Deepest paths first so children and nested folders are processed before parents
-    sorted_entries = sorted(entries, key=lambda p: len(p.parts), reverse=True)
+    sorted_entries = sorted(
+        entries,
+        key=lambda entry: len(entry.relative_to(target_dir).parts),
+        reverse=True,
+    )
 
-    # Pass 1: Rename files
+    # Rename files before folders so their original paths are still valid.
     for entry in sorted_entries:
-        if not entry.is_file():
+        if not entry.is_file() or _is_hidden(entry, target_dir):
             continue
 
-        rel_parts = entry.relative_to(target_dir).parts
-        if any(part.startswith(".") for part in rel_parts):
-            continue
-
-        stem_snake = to_snake_case(entry.stem)
-        suffix_clean = re.sub(r"[^a-z0-9.]", "", entry.suffix.lower())
-
-        if not stem_snake:
+        new_name = _new_file_name(entry)
+        if new_name is None:
             print(f"Skipping '{entry}': stem became empty after sanitization.")
             continue
 
-        _rename_entry(entry, f"{stem_snake}{suffix_clean}", dry_run=dry_run)
+        _rename_entry(entry, new_name, dry_run=dry_run)
 
-    # Pass 2: Rename matching subfolders bottom-up, then remove empty ones
+    # Process folders bottom-up so children are handled before their parents.
     if rename_dirs or delete_empty_dirs:
-        dirs_bottom_up = [
-            p for p in sorted_entries if p.is_dir() and p != target_dir
-        ]
-
-        for folder in dirs_bottom_up:
-            rel_parts = folder.relative_to(target_dir).parts
-            if any(part.startswith(".") for part in rel_parts):
+        for folder in sorted_entries:
+            if not folder.is_dir() or _is_hidden(folder, target_dir):
                 continue
 
             current_folder = folder
 
+            # Rename the folder if requested
             if rename_dirs:
                 dir_snake = to_snake_case(current_folder.name)
                 if dir_snake:
@@ -98,6 +106,7 @@ def rename_and_clean_empty_dirs(
                 else:
                     print(f"Skipping folder '{current_folder}': name became empty.")
 
+            # Delete the folder if requested and it's empty
             if delete_empty_dirs and current_folder.exists() and _is_dir_empty(current_folder):
                 if dry_run:
                     print(f"[DRY RUN] Delete empty folder '{current_folder}'")
